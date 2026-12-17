@@ -44,7 +44,7 @@ function SiteHeader({ path }: { path: string }) {
 function SiteFooter() {
   return (
     <footer className={css.footer}>
-      <p>
+      <p className={css.email}>
         <a href={`mailto:${profile.email}`} className={css.contact}>
           <svg
             width="16"
@@ -64,18 +64,17 @@ function SiteFooter() {
       </p>
       <p className={css.social}>
         {profile.links.map(({ label, url }) => (
-          <span key={label}>
-            <a
-              href={url}
-              aria-label={`${label} profile on ${new URL(url).hostname}`}
-            >
-              <i
-                aria-hidden="true"
-                style={{ maskImage: `url(/marks/${label.toLowerCase()}.svg)` }}
-              />
-              {label}
-            </a>
-          </span>
+          <a
+            key={label}
+            href={url}
+            aria-label={`${label} profile on ${new URL(url).hostname}`}
+          >
+            <i
+              aria-hidden="true"
+              style={{ maskImage: `url(/marks/${label.toLowerCase()}.svg)` }}
+            />
+            {label}
+          </a>
         ))}
       </p>
       <p className={css.meta}>

@@ -100,8 +100,14 @@
   padding-top: var(--s-5);
   border-top: 1px solid var(--rule);
 }
+.email {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
 .footer button {
-  margin-left: var(--s-3);
+  min-height: 32px;
 }
 .meta span {
   white-space: pre;
@@ -114,9 +120,6 @@
     order: 1;
     flex-basis: 100%;
     justify-content: flex-start;
-  }
-  .social {
-    row-gap: 6px;
   }
 }
 @media print {
@@ -145,15 +148,21 @@
 .social {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 12px;
-  margin-block: 6px;
+  gap: var(--s-2) var(--s-5);
+  margin-block: var(--s-4);
+}
+/* Keep the last two links together on small screens. */
+@media (width < 540px) {
+  .social {
+    max-width: 340px;
+  }
 }
 .social a,
 .contact {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  vertical-align: middle;
+  gap: var(--s-2);
+  min-height: 32px;
 }
 .social i {
   width: 14px;

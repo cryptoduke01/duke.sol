@@ -4,13 +4,24 @@ import { PDFDocument } from "pdf-lib";
 import { writeFileSync } from "node:fs";
 import { serve } from "./server";
 
+async function launchBrowser() {
+  // Vercel Linux builders lack the desktop libraries Playwright's browser needs.
+  if (process.env.VERCEL && process.platform === "linux") {
+    const { default: serverless } = await import("@sparticuz/chromium");
+    return chromium.launch({
+      args: serverless.args,
+      executablePath: await serverless.executablePath(),
+      headless: true,
+    });
+  }
+  return chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
+}
+
 async function buildPdf() {
   loadEnvConfig(process.cwd());
   const { base, server } = await serve();
   try {
-    const browser = await chromium
-      .launch()
-      .catch(() => chromium.launch({ channel: "chrome" }));
+    const browser = await launchBrowser();
     try {
       const page = await browser.newPage();
       await page.emulateMedia({ media: "print" });

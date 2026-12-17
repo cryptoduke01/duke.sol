@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "pnpm exec playwright install chromium --only-shell && pnpm build",
+  "buildCommand": "pnpm build",
   "outputDirectory": "out",
   "cleanUrls": true,
   "redirects": [
