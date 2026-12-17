@@ -36,15 +36,6 @@
     --rule: #282828;
     --dot-ring: none;
   }
-  :root[data-theme="brown"] {
-    color-scheme: dark;
-    --bg: #2e211b;
-    --text: #fff1de;
-    --muted: #d1b59f;
-    --rule: #533e32;
-    --accent: #f5b36e;
-    --dot-ring: none;
-  }
 }
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {

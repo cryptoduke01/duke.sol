@@ -1,6 +1,6 @@
 import css from "./Theme.module.css";
 
-const themes = ["white", "black", "brown"] as const;
+const themes = ["white", "black"] as const;
 
 // Set the palette before paint, including on pages served without React.
 const script = `(() => {

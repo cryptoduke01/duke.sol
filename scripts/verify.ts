@@ -170,8 +170,17 @@ async function verify() {
         });
         await page.screenshot({ path: `build/home-${width}.png` });
       }
+      // A previously saved theme that no longer exists follows the system.
+      await page.evaluate(() => localStorage.setItem("duke-theme", "brown"));
+      await page.emulateMedia({ colorScheme: "light" });
+      await page.reload();
+      assert.equal(await page.locator("[data-palette]").count(), 2);
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        "white",
+      );
       // A deliberate choice overrides the system and survives a new document.
-      for (const mode of ["white", "black", "brown"]) {
+      for (const mode of ["white", "black"]) {
         const choice = page.locator(`[data-palette="${mode}"]`);
         await choice.press("Enter");
         assert.equal(
@@ -187,12 +196,12 @@ async function verify() {
       await page.goto(base + "/archive");
       assert.equal(
         await page.locator("html").getAttribute("data-theme"),
-        "brown",
+        "black",
       );
       await page.goto(base + "/cv");
       assert.equal(
         await page.locator("html").getAttribute("data-theme"),
-        "brown",
+        "black",
       );
       await page.emulateMedia({ media: "print" });
       assert.equal(await page.locator("[data-palette]:visible").count(), 0);

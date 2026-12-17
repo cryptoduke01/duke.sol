@@ -32,7 +32,7 @@ pnpm verify
 pnpm start
 ```
 
-The build generates the social images, icons and security contact, exports the site, removes unused router data and hydration scripts, and prints the exported CV to `out/resume.pdf`. The theme switch and copy button run independently. The theme initially follows the system appearance. A manual choice of white, black or brown persists in local storage. Print always uses black on white. Vercel builds use a bundled Linux Chromium to print the CV. The build fails if the PDF exceeds one A4 page. The development server previews the PDF from the most recent build at startup.
+The build generates the social images, icons and security contact, exports the site, removes unused router data and hydration scripts, and prints the exported CV to `out/resume.pdf`. The theme switch and copy button run independently. The theme initially follows the system appearance. A manual choice of white or black persists in local storage. Print always uses black on white. Vercel builds use a bundled Linux Chromium to print the CV. The build fails if the PDF exceeds one A4 page. The development server previews the PDF from the most recent build at startup.
 
 Verification uses Playwright and Poppler's `pdftotext`. It checks the redirects, transfer size, keyboard focus, narrow screens, JavaScript-disabled navigation, clipboard interaction and CV text. Full-page captures are saved under `build/`. The preview server listens on `http://127.0.0.1:4173` by default.
 

@@ -28,9 +28,6 @@
 .switcher [data-palette="black"]::before {
   background: #0b0b0b;
 }
-.switcher [data-palette="brown"]::before {
-  background: #89583c;
-}
 .switcher [aria-pressed="true"]::before {
   outline: 1.5px solid var(--text);
   outline-offset: 3px;

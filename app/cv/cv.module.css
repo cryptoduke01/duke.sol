@@ -43,12 +43,6 @@
   font-variant-numeric: inherit;
   margin-left: auto;
 }
-@media (width < 360px) {
-  .bar > div {
-    order: 1;
-    margin-inline: auto;
-  }
-}
 @page {
   size: A4;
   margin: 14mm 16mm;
