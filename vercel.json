@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "buildCommand": "pnpm exec playwright install chromium --only-shell && pnpm build",
+  "outputDirectory": "out",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/projects", "destination": "/archive", "statusCode": 301 },
+    { "source": "/content", "destination": "/writing", "statusCode": 301 },
+    { "source": "/media", "destination": "/", "statusCode": 301 },
+    { "source": "/resume", "destination": "/cv", "statusCode": 301 }
+  ]
+}

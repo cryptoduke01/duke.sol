@@ -1,118 +1,39 @@
-<div align="center">
+# iamduke.xyz
 
-# duke.sol
+A static Next.js App Router site for Duke (Akachukwu Egboluche).
 
-**Personal Portfolio & Content Platform**
+## Local development
 
-[![Next.js](https://img.shields.io/badge/Next.js-black?style=flat&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
-[![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?style=flat&logo=vercel)](https://dukesol.vercel.app)
+Use Node 24 and pnpm 11. Install the dependencies and Playwright browser once.
 
-**Live:** [dukesol.vercel.app](https://dukesol.vercel.app/)
-
-</div>
-
----
-
-The central hub for duke.sol's experiments, threads, writings, and active Solana + AI agent builds.
-
-> "I build products, ship threads, and document the process."
-
----
-
-## Features
-
-- **Clean portfolio experience** — Hero, testimonials, work updates, and project highlights
-- **Content system** — Threads + articles powered by local JSON + optional GitHub-backed storage
-- **Admin dashboard** (`/admin`) — Edit hero, testimonials, updates, projects, and publish new threads/articles
-- **Image uploads** for thread banners directly into `public/thread-images/`
-- **One-click push to GitHub** from the admin (optional, requires token + repo config)
-- Fully deployed on Vercel
-
----
-
-## Live Site
-
-- **Portfolio & writing hub**: https://dukesol.vercel.app/
-- **Content page**: https://dukesol.vercel.app/content (threads & articles)
-- **GitHub profile**: https://github.com/cryptoduke01 (see the dedicated profile README repo for the polished landing)
-
----
-
-## Tech Stack
-
-- Next.js (App Router) + TypeScript + Tailwind
-- Geist font (via next/font)
-- Local JSON data files for content (`data/threads.json`, `data/articles.json`, `data/site-content.json`)
-- Admin protected by simple passcode env var
-- Optional GitHub API integration for publishing content updates
-
----
-
-## Getting Started
-
-```bash
+```sh
 pnpm install
+pnpm exec playwright install chromium --only-shell
+pnpm build
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Set `CV_PHONE` in the ignored `.env.local` file or in the host's build environment. The PDF generator adds the number only to its private print tab. Without the variable it produces a PDF without a phone number.
 
-### Environment
+## Content
 
-Create a `.env.local`:
+Edit [content/site.ts](content/site.ts). Confirm a pending item by supplying its date and proof and removing the corresponding `todo` and comment. The build lists unfinished items. Only complete ledger rows appear on the home page. The first 12 appear immediately and any additional entries go in a native disclosure.
 
-```env
-ADMIN_PASSCODE=your-secure-passcode
+Dates, the footer and the January 2027 change of location are evaluated at build time. Rebuild to apply changes. The site and PDF use one self-hosted Latin subset of Lora. The share images and icons use a static Medium instance of the same font at build time. To regenerate both files, run `sh scripts/subset-fonts.sh`.
 
-# Optional: Enable GitHub content pushing from /admin
-GITHUB_TOKEN=ghp_...
-GITHUB_REPO=cryptoduke01/duke.sol   # or your fork name
+Project artwork lives in `public/marks/`. Set a project’s `mark` in `content/site.ts` to a filename in that folder, or omit it for a monogram. Social icons and the Solana mark come from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/13.21.0) (CC0). The sharing cards use a local snapshot of the X avatar at `scripts/dukedotsol.jpg`.
+
+## Build and check
+
+```sh
+pnpm lint
+pnpm build
+pnpm verify
+pnpm start
 ```
 
-Default passcode in code is `180476` (change it).
+The build generates the social images, icons and security contact, exports the site, removes unused router data and hydration scripts, and prints the exported CV to `out/resume.pdf`. The theme switch and copy button run independently. The theme initially follows the system appearance. A manual choice of white, black or brown persists in local storage. Print always uses black on white. The build fails if the PDF exceeds one A4 page. The development server previews the PDF from the most recent build at startup.
 
-### Admin Workflow
+Verification uses Playwright and Poppler's `pdftotext`. It checks the redirects, transfer size, keyboard focus, narrow screens, JavaScript-disabled navigation, clipboard interaction and CV text. Full-page captures are saved under `build/`. The preview server listens on `http://127.0.0.1:4173` by default.
 
-1. Visit `/admin`
-2. Authenticate with the passcode
-3. Edit hero, testimonials, updates, or projects
-4. Create/edit threads and articles
-5. Upload images for thread banners
-6. "Push to GitHub" to persist content in the repo (creates `data/*.json` files)
-
-Content is read at runtime from the JSON files when present.
-
----
-
-## Project Structure Highlights
-
-```
-app/
-  page.tsx                 # Main portfolio
-  content/                 # Threads & articles listing
-  admin/                   # Protected content manager
-public/
-  thread-images/           # Banner uploads
-data/                      # Generated/persisted JSON content (threads, articles, site-content)
-```
-
----
-
-## Deployment
-
-Deployed on Vercel. Push to main and Vercel will rebuild.
-
-The admin push-to-GitHub feature lets you update content without leaving the deployed site.
-
----
-
-## Related
-
-- GitHub: [cryptoduke01](https://github.com/cryptoduke01)
-- X: [@dukedotsol](https://x.com/dukedotsol)
-- Main builds: [keryx](https://github.com/cryptoduke01/keryx), [swindle](https://github.com/cryptoduke01/swindle)
-
----
-
-Built and maintained by duke.sol.
+Serve `out/` with clean URLs and `404.html` as the error page. The local server, Next development configuration and generated `_redirects` use the same permanent redirects as `vercel.json`. Other static hosts need equivalent HTTP 301 rules.

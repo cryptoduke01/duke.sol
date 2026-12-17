@@ -1,0 +1,199 @@
+:root {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --text: #111;
+  --muted: #5e5e5a;
+  --rule: #e6e6e1;
+  --accent: #c8ff00;
+  --dot-ring: inset 0 0 0 1px rgb(17 17 17 / 0.25);
+  --font-text: "Lora", "Lora Fallback", Georgia, serif;
+  --text-size: 1.0625rem;
+  --t-meta: 500 0.8125rem/1.5rem var(--font-text);
+  --t-date: 500 13px/1.5rem var(--font-text);
+  --t-label: 500 12px/1.6 var(--font-text);
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --inset: clamp(24px, 12vw, 192px);
+  --top: var(--s-7);
+  --lead: var(--s-9);
+  --section: var(--s-8);
+  --bottom: var(--s-10);
+}
+@media screen {
+  :root[data-theme="black"] {
+    color-scheme: dark;
+    --bg: #0b0b0b;
+    --text: #ededed;
+    --muted: #9a9a9a;
+    --rule: #282828;
+    --dot-ring: none;
+  }
+  :root[data-theme="brown"] {
+    color-scheme: dark;
+    --bg: #2e211b;
+    --text: #fff1de;
+    --muted: #d1b59f;
+    --rule: #533e32;
+    --accent: #f5b36e;
+    --dot-ring: none;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0b0b0b;
+    --text: #ededed;
+    --muted: #9a9a9a;
+    --rule: #282828;
+    --dot-ring: none;
+  }
+}
+@media (width < 1024px) {
+  :root {
+    --inset: var(--s-6);
+    --lead: 80px;
+    --bottom: var(--s-9);
+  }
+}
+@media (width < 600px) {
+  :root {
+    --text-size: 1rem;
+    --inset: var(--s-5);
+    --top: var(--s-6);
+    --lead: var(--s-8);
+    --section: var(--s-7);
+    --bottom: var(--s-8);
+  }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+body {
+  font: 400 var(--text-size)/1.6 var(--font-text);
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+  padding: calc(var(--top) + env(safe-area-inset-top))
+    calc(min(var(--inset), 32px) + env(safe-area-inset-right))
+    calc(var(--bottom) + env(safe-area-inset-bottom))
+    calc(var(--inset) + env(safe-area-inset-left));
+}
+h1,
+h2,
+header > a,
+blockquote {
+  font-size: max(20px, 1.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+h1,
+blockquote {
+  text-wrap: balance;
+  max-width: 34em;
+}
+strong,
+h3 {
+  font-weight: 600;
+}
+a {
+  color: inherit;
+  text-decoration: underline 1px var(--rule);
+  text-underline-offset: 3px;
+}
+button,
+summary {
+  cursor: pointer;
+  font: var(--t-meta);
+  font-variant-numeric: inherit;
+  letter-spacing: 0;
+  color: var(--muted);
+  border: none;
+  background: none;
+}
+:is(button, a, summary) {
+  transition:
+    color 120ms ease-out,
+    text-decoration-color 120ms ease-out;
+}
+:is(button, a, summary):active {
+  opacity: 0.7;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+::selection {
+  background: var(--accent);
+  color: #111;
+}
+@media (hover: hover) {
+  a:hover,
+  button:hover,
+  summary:hover {
+    color: var(--text);
+    text-decoration-color: var(--text);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@font-face {
+  font-family: "Lora";
+  src: url(/fonts/lora.woff2) format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+/* Match Georgia to Lora Regular while the web font loads. */
+@font-face {
+  font-family: "Lora Fallback";
+  src: local("Georgia");
+  size-adjust: 103.05%;
+  ascent-override: 97.62%;
+  descent-override: 26.59%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --text: #000;
+    --muted: #444;
+    --rule: #ccc;
+    font-size: 9pt;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 1rem;
+    line-height: 11.25pt;
+    padding: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

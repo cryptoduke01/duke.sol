@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated from content/site.ts and Lora by scripts/prepare.ts
+/public/.well-known/security.txt
+/public/og.png
+/public/cv-og.png
+/public/apple-touch-icon.png
+/public/icon-512.png
+/public/site.webmanifest
+/public/preview/resume.pdf
+
+# Local design brief and private record checks
+/docs/redesign.md
+/docs/entry-sources.md
